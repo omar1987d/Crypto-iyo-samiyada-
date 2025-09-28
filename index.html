@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="so">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Suuqayada ganacsiga calamiga – Af‑Somali</title>
+    <meta name="description" content="suuqyada stocks-ka iyo dhamaan suuqyada maalgashi: charts, Warar, iyo qaamuus.">
+    <meta property="og:title" content="Suuqa Hantida – Af‑Somali" />
+    <meta property="og:description" content="Shaxyo nool, warar, iyo qaamuus dhaqaale Af‑Somali." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.ico" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: { 50:'#eef6ff',100:'#d9ebff',200:'#b8d9ff',300:'#8cc0ff',400:'#5fa5ff',500:'#3a87ff',600:'#276af2',700:'#1f54c4',800:'#1b459e',900:'#183a82' }
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body class="antialiased text-slate-800">
+    <!-- Nav -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-slate-200">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-2">
+          <div class="h-8 w-8 rounded-xl bg-brand-600"></div>
+          <span class="font-semibold">Suuqa Hantida</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-8 text-sm">
+          <a href="#charts" class="hover:text-brand-700">charts(shaxda)</a>
+          <a href="#news" class="hover:text-brand-700">Warar ganacsiga</a>
+          <a href="#glossary" class="hover:text-brand-700">Qaamuus</a>
+          <a href="#contact" class="hover:text-brand-700">contacts</a>
+        </nav>
+        <a href="#charts" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm hover:bg-brand-700">Bilow</a>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-50 to-white"></div>
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <h1 class="text-4xl sm:text-5xl font-bold leading-tight">Crypto iyo saamiyada</h1>
+          <p class="mt-4 text-lg text-slate-600">Halkan waxaad ka heli doontaa charts, wararkii ugu dambeeyay, iyo erayo muhiim ah oo lagu sharaxay Af‑Somali. Ku habboon bilowga iyo kuwa khibradda leh.</p>
+          <div class="mt-8 flex gap-3">
+            <a href="#charts" class="px-5 py-3 rounded-xl bg-brand-600 text-white hover:bg-brand-700">Daawo shaxda</a>
+            <a href="#news" class="px-5 py-3 rounded-xl border border-slate-300 hover:bg-slate-50">Akhri warar</a>
+          </div>
+          <p class="mt-3 text-xs text-slate-500">Xogtu waa tusaale. Ku xiro API ama TradingView si aad u hesho xog dhab ah.</p>
+        </div>
+        <div class="lg:justify-self-end w-full">
+          <div class="rounded-2xl border border-slate-200 shadow-sm p-3 bg-white">
+            <img class="rounded-xl w-full h-72 object-cover" alt="Stock preview" src="https://images.unsplash.com/photo-1649972904349-6a3c4b7d0297?q=80&w=1600&auto=format&fit=crop" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ticker strip (demo) -->
+    <section aria-label="Ticker" class="border-y border-slate-200 bg-white">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3 overflow-hidden">
+        <div id="ticker" class="whitespace-nowrap text-sm">
+          <!-- JS will populate demo prices -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Charts -->
+    <section id="charts" class="py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl font-semibold">Shaxda qiimaha</h2>
+          <p class="mt-2 text-slate-600">Geli astaan (tusaale AAPL, TSLA, MSFT) oo daawo shaxda waqtiga‑dhabta ah. Ku saleysan TradingView embed.</p>
+        </div>
+        <div class="mt-6 grid gap-4 sm:grid-cols-[1fr_auto_auto]">
+          <input id="symbol" class="rounded-xl border-slate-300 focus:border-brand-600 focus:ring-brand-600" placeholder="Astaan: AAPL" value="AAPL" />
+          <select id="exchange" class="rounded-xl border-slate-300 focus:border-brand-600 focus:ring-brand-600">
+            <option value="NASDAQ">NASDAQ</option>
+            <option value="NYSE">NYSE</option>
+            <option value="XSTO">XSTO (Stockholm)</option>
+          </select>
+          <button id="loadChart" class="px-5 py-2 rounded-xl bg-brand-600 text-white hover:bg-brand-700">Daawo</button>
+        </div>
+        <div class="mt-6 rounded-2xl border border-slate-200 overflow-hidden bg-white">
+          <!-- TradingView widget in an iframe so we can swap symbol without extra scripts -->
+          <iframe id="tvframe" title="TradingView Chart" class="w-full h-[560px]" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <p class="text-xs text-slate-500 mt-2">Ogeysiis: Shaxdu waxay ka iman kartaa adeeg saddexaad (TradingView). Xeerarkooda isticmaalka ayaa khuseeya.</p>
+      </div>
+    </section>
+
+    <!-- News (static placeholders) -->
+    <section id="news" class="py-16 sm:py-24 bg-slate-50 border-y border-slate-200">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl font-semibold">Wararkii ugu dambeeyay</h2>
+          <p class="mt-2 text-slate-600">Ku dar RSS ama API si otomaatig ah u soo jiido warar. Halkan waa tusaale cards.</p>
+        </div>
+        <div class="mt-8 grid gap-6 md:grid-cols-3">
+          <article class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <h3 class="font-semibold">Suuqa Maraykanka oo kor u kacay</h3>
+            <p class="text-sm text-slate-600 mt-2">S&P 500 ayaa kor u baxay kadib war wanaagsan oo ku saabsan sicir‑bararka...</p>
+            <a href="#" class="text-sm text-brand-700 mt-3 inline-block">Akhri faahfaahin</a>
+          </article>
+          <article class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <h3 class="font-semibold">Isbeddelada tamarta ee Yurub</h3>
+            <p class="text-sm text-slate-600 mt-2">Shirkadaha tamarta ayaa wajahaya qiimo isbedbedel ah oo saameeyay saamiyadooda...</p>
+            <a href="#" class="text-sm text-brand-700 mt-3 inline-block">Akhri faahfaahin</a>
+          </article>
+          <article class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <h3 class="font-semibold">Teknoolojiyada AI iyo saamiyada</h3>
+            <p class="text-sm text-slate-600 mt-2">Kooxo AI ah ayaa horseeday koror weyn oo Nasdaq ka dhacay toddobaadkan...</p>
+            <a href="#" class="text-sm text-brand-700 mt-3 inline-block">Akhri faahfaahin</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Glossary -->
+    <section id="glossary" class="py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl font-semibold">Qaamuus Dhaqaale (Af‑Somali)</h2>
+          <p class="mt-2 text-slate-600">Ereyada ugu badan ee la isticmaalo marka laga hadlayo saamiyada.</p>
+        </div>
+        <dl class="mt-8 grid gap-6 md:grid-cols-2">
+          <div class="p-6 rounded-2xl border border-slate-200 bg-white">
+            <dt class="font-semibold">Saamiyad (Stock)</dt>
+            <dd class="text-sm text-slate-600 mt-2">Qayb ka mid ah lahaanshaha shirkad.</dd>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200 bg-white">
+            <dt class="font-semibold">Qiime suuqa (Market price)</dt>
+            <dd class="text-sm text-slate-600 mt-2">Qiimaha hadda ee dadka ay ku kala iibsadaan.</dd>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200 bg-white">
+            <dt class="font-semibold">Tilmaan (Ticker/Symbol)</dt>
+            <dd class="text-sm text-slate-600 mt-2">Lambarka gaaban ee lagu garto shirkadda, sida AAPL.</dd>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200 bg-white">
+            <dt class="font-semibold">Suuq hoos u dhac (Bear market)</dt>
+            <dd class="text-sm text-slate-600 mt-2">Xaalad qiimuhu hoos u socdo muddo dheer.</dd>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200 bg-white">
+            <dt class="font-semibold">Suuq kor u kac (Bull market)</dt>
+            <dd class="text-sm text-slate-600 mt-2">Xaalad qiimuhu kor u socdo muddo dheer.</dd>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200 bg-white">
+            <dt class="font-semibold">Khatarta (Risk)</dt>
+            <dd class="text-sm text-slate-600 mt-2">Suurtagalnimada in qiimaha isbedelo, khasaarana dhaco.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl font-semibold">Nala soo xiriir</h2>
+          <p class="mt-2 text-slate-600">Su'aal qabtaa? Ku qor halkaan.</p>
+        </div>
+        <form id="contactForm" class="mt-8 grid gap-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="name" class="block text-sm font-medium">Magac</label>
+              <input id="name" name="name" type="text" required class="mt-1 w-full rounded-xl border-slate-300 focus:border-brand-600 focus:ring-brand-600" />
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-medium">Email</label>
+              <input id="email" name="email" type="email" required class="mt-1 w-full rounded-xl border-slate-300 focus:border-brand-600 focus:ring-brand-600" />
+            </div>
+          </div>
+          <div>
+            <label for="message" class="block text-sm font-medium">Fariin</label>
+            <textarea id="message" name="message" rows="4" required class="mt-1 w-full rounded-xl border-slate-300 focus:border-brand-600 focus:ring-brand-600"></textarea>
+          </div>
+          <div class="flex items-center justify-between">
+            <p id="formStatus" class="text-sm text-slate-500"></p>
+            <button type="submit" class="px-5 py-3 rounded-xl bg-brand-600 text-white hover:bg-brand-700">Dir</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p class="text-sm text-slate-500">© <span id="year"></span> Suuqa Hantida. Dhammaan xuquuqaha waa la ilaaliyay.</p>
+          <div class="flex items-center gap-4 text-sm">
+            <a href="#" class="hover:text-brand-700">Asturnaanta</a>
+            <a href="#" class="hover:text-brand-700">Shuruudaha</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Footer year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Demo ticker data (fake local updates)
+      const demo = [
+        { s: 'AAPL', p: 238.12, ch: +0.84 },
+        { s: 'TSLA', p: 214.55, ch: -1.12 },
+        { s: 'MSFT', p: 419.30, ch: +0.22 },
+        { s: 'META', p: 512.42, ch: +1.45 },
+        { s: 'NVDA', p: 126.78, ch: -0.35 }
+      ];
+      function renderTicker(){
+        const el = document.getElementById('ticker');
+        el.innerHTML = demo.map(d => `<span class="inline-flex items-center gap-2 mr-6"><strong>${d.s}</strong><span>${d.p.toFixed(2)}</span><span class="${d.ch>=0?'text-green-600':'text-red-600'}">${d.ch>=0?'+':''}${d.ch.toFixed(2)}%</span></span>`).join('');
+      }
+      renderTicker();
+      setInterval(()=>{
+        demo.forEach(d=>{ const jitter=(Math.random()-0.5)*0.5; d.p=Math.max(0,d.p+jitter); d.ch=(Math.random()-0.5)*2; });
+        renderTicker();
+      }, 4000);
+
+      // TradingView iframe builder
+      function tvUrl(symbol){
+        const params = new URLSearchParams({
+          frameElementId: 'tradingview_01',
+          symbol,
+          interval: 'D',
+          hide_side_toolbar: 'false',
+          theme: 'light',
+          save_image: 'false',
+          toolbar_bg: 'f1f3f6',
+          studies: '',
+          locale: 'en',
+          enable_publishing: 'false',
+          withdateranges: 'true',
+        });
+        return `https://s.tradingview.com/widgetembed/?${params.toString()}`;
+      }
+      function load(symbol, exch){
+        const sym = exch==='XSTO'? `${symbol}:STO` : symbol; // simple mapping for Stockholm
+        document.getElementById('tvframe').src = tvUrl(sym);
+      }
+      document.getElementById('loadChart').addEventListener('click', ()=>{
+        const symbol = document.getElementById('symbol').value.trim().toUpperCase() || 'AAPL';
+        const exch = document.getElementById('exchange').value;
+        load(symbol, exch);
+      });
+      // initial
+      load('AAPL','NASDAQ');
+
+      // Contact form local save
+      document.getElementById('contactForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const status = document.getElementById('formStatus');
+        status.textContent = 'Waad mahadsan tahay. Fariintaada si ku‑meelgaar ah ayaa deegaanka loogu keydiyay.';
+        try {
+          const data = {
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            message: document.getElementById('message').value,
+            ts: new Date().toISOString(),
+          };
+          localStorage.setItem('contactMessage', JSON.stringify(data));
+        } catch (err) {
+          console.warn('Local save failed', err);
+        }
+      });
+    </script>
+  </body>
+</html>
